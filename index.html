@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me extrañas?</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            overflow: hidden;
+        }
+        h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+        #btn-si {
+            background: #4CAF50;
+            color: white;
+        }
+        #btn-si:hover { transform: scale(1.1); }
+        #btn-no {
+            background: #f44336;
+            color: white;
+            position: absolute;
+        }
+        .mensaje {
+            display: none;
+            color: white;
+            font-size: 2rem;
+            margin-top: 30px;
+            animation: aparecer 0.5s ease;
+        }
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <h1>¿Me extrañas?</h1>
+    <div class="buttons">
+        <button id="btn-si">Sí</button>
+        <button id="btn-no">No</button>
+    </div>
+    <p class="mensaje" id="mensaje">¡Lo sabía! 💖</p>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const btnSi = document.getElementById('btn-si');
+        const mensaje = document.getElementById('mensaje');
+
+        function moverBoton() {
+            const maxX = window.innerWidth - btnNo.offsetWidth - 20;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 20;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        btnNo.addEventListener('mouseenter', moverBoton);
+        btnNo.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moverBoton();
+        });
+
+        btnSi.addEventListener('click', function() {
+            mensaje.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
